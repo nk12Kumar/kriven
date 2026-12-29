@@ -21,6 +21,15 @@ BRAND = "0a9bff"
 # name, slug, version, date, blurb, primary (label, url), secondary (label, url), note
 PRODUCTS = [
     dict(
+        name="Jeeno", letter="J", tone="gold",
+        version="v0.6.0", date="29 Dec 2026",
+        blurb="Your own small AI assistant for Windows 11: it chats, remembers what matters, keeps your task list and runs ten tools. Everything it knows stays in one SQLite file, and the API key is sealed with Windows' own encryption.",
+        primary=("Download for Windows (97 MB)",
+                 "https://github.com/nk12Kumar/jeeno-preview/releases/download/v0.6.0/Jeeno-Portable-0.6.0.exe"),
+        secondary=("What it does", "https://github.com/nk12Kumar/jeeno-preview"),
+        note="Windows 11 · portable .exe · bring your own model key",
+    ),
+    dict(
         name="Factooooo", letter="F", tone="blue",
         version="v0.17.0", date="22 Nov 2026",
         blurb="Maintenance for a small factory: work orders, machine history, a calendar, spare parts and signed-off PDF reports. One SQLite file, no server, no account — a demo plant ships with it.",
@@ -65,6 +74,14 @@ PRODUCTS = [
         note="Windows 10/11 · WSL2 · no repartitioning",
     ),
     dict(
+        name="DuelMarket", letter="◆", tone="gold",
+        version="web", date="live",
+        blurb="A Yu-Gi-Oh! card marketplace for the German market: browse by type and set, wishlist, cart, checkout and order tracking — on live card data, installed to a phone home screen.",
+        primary=("Open the marketplace", "https://nk12kumar.github.io/duelmarket/"),
+        secondary=("How it was built", "https://github.com/nk12Kumar/duelmarket"),
+        note="Any phone browser · prices in EUR · demo checkout",
+    ),
+    dict(
         name="Lilt", letter="L", tone="violet",
         version="v0.2.0", date="2 Dec 2026",
         blurb="A floating lyrics widget: always on top, lyrics fetched and translated, half-transparent so it never wins a fight with your music player.",
@@ -100,6 +117,7 @@ TONES = {
     "cyan":   ("#22d3ee", "#0e7490"),
     "violet": ("#a78bfa", "#4c1d95"),
     "pink":   ("#f472b6", "#9d174d"),
+    "gold":   ("#d8b25a", "#4a3a12"),
 }
 
 CSS = """
@@ -366,7 +384,7 @@ def build() -> str:
 <footer>
   <div class="wrap">
     <img src="assets/kriven-icon.svg" alt="">
-    <span>KRIVEN · Düsseldorf · 37 releases and counting</span>
+    <span>KRIVEN · Düsseldorf · 42 releases and counting</span>
     <span style="margin-left:auto" class="micro">No trackers on this page.</span>
   </div>
 </footer>

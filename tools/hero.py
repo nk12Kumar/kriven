@@ -61,7 +61,7 @@ def main():
 
     card(canvas, SRC / "factooooo.webp", (10, 168, 520, 312))
     card(canvas, SRC / "yazh.webp", (1070, 168, 520, 312))
-    card(canvas, SRC / "cachyos.webp", (400, 40, 800, 440), radius=22)
+    card(canvas, SRC / "jeeno.webp", (400, 40, 800, 440), radius=22)
 
     out = ROOT / "assets" / "hero.png"
     canvas.save(out, "PNG", optimize=True)
