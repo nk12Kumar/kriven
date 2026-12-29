@@ -113,6 +113,26 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   footer img { width: 22px; height: 22px; border-radius: 6px; }
 
+  .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .note-card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .note-card .kicker { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .note-card h3 { margin: 8px 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .note-card p { margin: 0 0 14px; color: #b9c6da; font-size: 14.5px; }
+
+  article.prose { max-width: 70ch; padding: 48px 0 10px; }
+  article.prose .kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+  article.prose h1 { font-size: clamp(28px, 3.6vw, 40px); margin: 12px 0 16px; letter-spacing: -0.02em; }
+  article.prose .lede { font-size: 18.5px; color: #c8d4e6; margin-bottom: 34px; }
+  article.prose h2 { font-size: 21px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin: 34px 0 10px; }
+  article.prose h3 { font-size: 17px; margin: 22px 0 6px; color: #e8eefa; }
+  article.prose p { color: #c2cee0; margin: 0 0 14px; }
+  article.prose code { background: rgba(10,155,255,.12); color: #bfe2ff; padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  article.prose strong { color: var(--ink); }
+  .backline { margin: 30px 0 60px; font-size: 14px; }
+
   @media (max-width: 640px) {
     .top nav { display: none; }
     .hero { padding-top: 40px; }
@@ -129,6 +149,7 @@
     <nav>
       <a href="#downloads">Downloads</a>
       <a href="#how">How these are built</a>
+      <a href="#notes">Notes</a>
       <a href="https://github.com/nk12Kumar">GitHub</a>
       <a href="mailto:nkneeraj12@gmail.com">Contact</a>
     </nav>
@@ -268,6 +289,20 @@
   </div>
 </section>
 
+<section id="notes">
+  <div class="wrap">
+    <h2>Notes</h2>
+    <div class="notes">
+      <article class="note-card">
+        <div class="kicker">Note 01 · Factooooo · 7 min</div>
+        <h3>One .exe, one file, no server</h3>
+        <p>Why a factory tool is one .exe and a SQLite file, the three decisions behind it, and the limits I would rather state than hide.</p>
+        <a class="btn ghost" href="notes/factooooo.html">Read the note</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="contact">
@@ -278,10 +313,12 @@
         and honest tooling matter — and I build this kind of thing for small businesses on the side.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="mailto:nkneeraj12@gmail.com">nkneeraj12@gmail.com</a>
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nkneeraj12@gmail.com&amp;su=KRIVEN">Write to me</a>
+        <a class="btn ghost" href="mailto:nkneeraj12@gmail.com">Use my mail app</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/neeraj-kumar-neelamegam-314521428">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/nk12Kumar">GitHub</a>
       </div>
+      <p class="micro" style="margin:16px 0 0">Or copy it: <code style="background:rgba(10,155,255,.12);color:#bfe2ff;padding:2px 7px;border-radius:6px">nkneeraj12@gmail.com</code></p>
     </div>
   </div>
 </section>

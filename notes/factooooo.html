@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One .exe, one file, no server — KRIVEN</title>
+<meta name="description" content="Factooooo is maintenance management for a small factory, and it is deliberately the least impressive architecture I could defend: a single Windows program, one SQLite fil">
+<meta property="og:title" content="One .exe, one file, no server — KRIVEN">
+<meta property="og:description" content="Factooooo is maintenance management for a small factory, and it is deliberately the least impressive architecture I could defend: a single Windows program, one SQLite fil">
+<meta property="og:image" content="../assets/og.png">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../assets/kriven-icon.svg">
+<style>
+  :root {
+    --bg: #05070d;
+    --panel: #0b1220;
+    --panel-2: #0e1727;
+    --line: #1c2740;
+    --ink: #f2f6fb;
+    --muted: #a9b8cd;
+    --blue: #0a9bff;
+    --cyan: #00c6ff;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(5, 7, 13, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .top img { width: 30px; height: 30px; border-radius: 8px; }
+  .top .name { font-weight: 800; letter-spacing: 0.12em; font-size: 15px; }
+  .top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  .top nav a { color: var(--muted); }
+  .top nav a:hover { color: var(--ink); text-decoration: none; }
+
+  .hero { padding: 64px 0 28px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at 30% 0%, black, transparent 72%);
+  }
+  .hero .wrap { position: relative; }
+  .eyebrow { color: var(--blue); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; margin: 0 0 18px; letter-spacing: -0.02em; max-width: 20ch; }
+  .lede { font-size: 18px; color: #c8d4e6; max-width: 62ch; margin: 0 0 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; font-weight: 650; font-size: 14.5px;
+    border: 1px solid transparent;
+  }
+  .btn.primary { background: var(--blue); color: #04121f; }
+  .btn.primary:hover { background: #35b0ff; text-decoration: none; }
+  .btn.ghost { border-color: var(--line); color: var(--ink); background: rgba(255,255,255,.03); }
+  .btn.ghost:hover { border-color: #2f4a72; text-decoration: none; }
+  .micro { color: var(--muted); font-size: 13px; }
+
+  .shot { margin: 34px 0 10px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 46px 0; }
+  h2 { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: #2b4670; transform: translateY(-2px); }
+  .card .head { display: flex; align-items: center; gap: 12px; }
+  .tile { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: #fff; flex: 0 0 40px; }
+  .card h3 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+  .ver { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card p { margin: 0; color: #b9c6da; font-size: 14.5px; }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 12px; }
+  .actions .btn { padding: 9px 14px; font-size: 13.5px; }
+  .note { font-size: 12px; color: var(--muted); }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .rule { border-left: 2px solid var(--line); padding-left: 14px; }
+  .rule b { display: block; margin-bottom: 4px; }
+  .rule span { color: var(--muted); font-size: 14px; }
+
+  .contact {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; background:
+      radial-gradient(600px 200px at 0% 0%, rgba(10,155,255,.12), transparent 70%), var(--panel);
+  }
+  .contact h3 { margin: 0 0 8px; font-size: 20px; }
+  .contact p { margin: 0 0 16px; color: #b9c6da; max-width: 60ch; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  footer img { width: 22px; height: 22px; border-radius: 6px; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .note-card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .note-card .kicker { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .note-card h3 { margin: 8px 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .note-card p { margin: 0 0 14px; color: #b9c6da; font-size: 14.5px; }
+
+  article.prose { max-width: 70ch; padding: 48px 0 10px; }
+  article.prose .kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+  article.prose h1 { font-size: clamp(28px, 3.6vw, 40px); margin: 12px 0 16px; letter-spacing: -0.02em; }
+  article.prose .lede { font-size: 18.5px; color: #c8d4e6; margin-bottom: 34px; }
+  article.prose h2 { font-size: 21px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin: 34px 0 10px; }
+  article.prose h3 { font-size: 17px; margin: 22px 0 6px; color: #e8eefa; }
+  article.prose p { color: #c2cee0; margin: 0 0 14px; }
+  article.prose code { background: rgba(10,155,255,.12); color: #bfe2ff; padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  article.prose strong { color: var(--ink); }
+  .backline { margin: 30px 0 60px; font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .top nav { display: none; }
+    .hero { padding-top: 40px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html" style="display:flex;align-items:center;gap:14px"><img src="../assets/kriven-icon.svg" alt=""><span class="name">KRIVEN</span></a>
+    <nav>
+      <a href="../index.html#downloads">Downloads</a>
+      <a href="../index.html#how">How these are built</a>
+      <a href="https://github.com/nk12Kumar">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="prose">
+    <div class="kicker">Note 01 · Factooooo · 7 min</div>
+    <h1>One .exe, one file, no server</h1>
+    <p class="lede">Factooooo is maintenance management for a small factory, and it is deliberately the least impressive architecture I could defend: a single Windows program, one SQLite file, no network. Here is why that was the hard choice rather than the lazy one, and what it cost.</p>
+    <h2>The setting decides the architecture</h2>
+<p>A maintenance PC on a shop floor is usually not a nice place for software. It sits under a desk next
+to a machine, it is often offline, it is behind whatever the company's network does to unknown things,
+and the person using it has a shift to finish. Anything that needs a server, an account or a connection
+is a support ticket waiting to happen — and the support ticket is me, at 9pm, on the phone.</p>
+<p>So the constraint came first: <strong>it has to work with the network cable pulled out</strong>, on a
+machine that has nothing installed, and it has to survive being copied onto a USB stick. Every decision
+below follows from that one sentence.</p>
+
+<h2>A file you can copy beats a service you have to reach</h2>
+<p>All data lives in <code>factooooo.db</code> next to the application. A backup is a file copy. Restoring
+is putting the file back. If the customer changes IT suppliers, sells the machine, or opens the database
+in any SQLite browser five years from now, the records are still there and still readable.</p>
+<p>That also makes the demo honest. A new install contains a sample plant — six machines, twenty-four work
+orders — and every row carries a <code>source</code> column that says where it came from. Simulated,
+imported and typed data can coexist in one file without anybody mistaking the demonstration for a real
+history, which is the failure mode of every "demo mode" I have seen shipped.</p>
+
+<h2>Three decisions I would defend in a review</h2>
+<h3>1. <code>node:sqlite</code> instead of a native module</h3>
+<p>The obvious choice is <code>better-sqlite3</code>. It is faster and it is everywhere. It is also a
+native module: without a matching prebuilt binary it wants Python and MSVC Build Tools, about four
+gigabytes of toolchain, and a rebuild whenever the Electron ABI moves. <code>node:sqlite</code> ships
+inside Electron's own Node, so the build stays deterministic on a machine that has neither. I lose some
+speed on queries that take two milliseconds anyway; I gain a build that cannot fail because of a
+compiler I do not control.</p>
+
+<h3>2. Overdue is derived, never stored</h3>
+<p>A job is late when its planned finish has passed and it is not completed. That is a calculation, so it
+is a calculation: computed from the same rows the rest of the app reads. There is no <code>is_late</code>
+column to forget to update, and the dashboard and the task list cannot disagree about whether a job is
+late — because they are not two pieces of state, they are one.</p>
+
+<h3>3. Master data refuses to disappear</h3>
+<p>Deleting a machine that has work orders, or a technician who has a history, is refused rather than
+cascaded. The database has a dependency and the interface says so instead of silently taking the history
+with it. Dusty data is recoverable; deleted history is not.</p>
+
+<h2>What "finished" means in this repository</h2>
+<p>A release is not a build that compiled. <code>npm run verify</code> runs the typecheck, the unit tests,
+the production build, and then launches the real application with <code>--selftest</code> against a
+throwaway database — so the thing that is checked is the thing that ships, on a database that cannot
+touch a customer's records.</p>
+<p>Publishing is also verified, and that lesson was learned the hard way. Two releases in a row lost their
+second upload to a DNS blip and left a draft that looked fine at a glance. The script that publishes now
+retries, publishes the draft, and then compares the size of every uploaded asset against the file on
+disk. A release is not published until those numbers match.</p>
+
+<h2>The limits, stated plainly</h2>
+<p>The application is not code-signed, so Windows shows "unknown publisher" on first run and the install
+guide tells people to click <em>More info → Run anyway</em>. The interface is English only, although six
+more languages are written and tested and simply not connected to the screens yet. Roles are a
+convenience rather than a security boundary — anybody at that computer can switch back to supervisor,
+and the app says so instead of hinting otherwise. Nothing is connected to machinery: the data is what
+people type in.</p>
+<p>Those are not marketing caveats. They are the four things a customer discovers in the first week, and
+it is better that they read them here than find them while a machine is down.</p>
+
+<h2>What I would do next</h2>
+<p>Code signing first, because it is the only limit that costs a non-technical person real fear. Then the
+language files, which are written and waiting. Then a CSV import for machines and part numbers, so
+setting up a plant is a spreadsheet rather than an evening of typing.</p>
+<p>The architecture would not change for any of them, which is the sign that the local-first decision was
+the right one.</p>
+
+    <p class="backline"><a href="../index.html#downloads">← All downloads</a> · <a href="https://github.com/nk12Kumar/factooooo">Read the source</a></p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/kriven-icon.svg" alt="">
+    <span>KRIVEN · Düsseldorf</span>
+  </div>
+</footer>
+
+</body>
+</html>

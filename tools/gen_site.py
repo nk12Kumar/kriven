@@ -6,9 +6,15 @@ from GitHub Pages with nothing installed.
 """
 
 import html
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from note_factooooo import KICKER as NOTE_KICKER, TITLE as NOTE_TITLE, LEDE as NOTE_LEDE, SECTIONS as NOTE_SECTIONS  # noqa: E402
+
+NOTE_SLUG = "factooooo"
 
 BRAND = "0a9bff"
 
@@ -198,6 +204,26 @@ CSS = """
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   footer img { width: 22px; height: 22px; border-radius: 6px; }
 
+  .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .note-card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  }
+  .note-card .kicker { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  .note-card h3 { margin: 8px 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .note-card p { margin: 0 0 14px; color: #b9c6da; font-size: 14.5px; }
+
+  article.prose { max-width: 70ch; padding: 48px 0 10px; }
+  article.prose .kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); }
+  article.prose h1 { font-size: clamp(28px, 3.6vw, 40px); margin: 12px 0 16px; letter-spacing: -0.02em; }
+  article.prose .lede { font-size: 18.5px; color: #c8d4e6; margin-bottom: 34px; }
+  article.prose h2 { font-size: 21px; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin: 34px 0 10px; }
+  article.prose h3 { font-size: 17px; margin: 22px 0 6px; color: #e8eefa; }
+  article.prose p { color: #c2cee0; margin: 0 0 14px; }
+  article.prose code { background: rgba(10,155,255,.12); color: #bfe2ff; padding: 1px 5px; border-radius: 5px; font-size: .92em; }
+  article.prose strong { color: var(--ink); }
+  .backline { margin: 30px 0 60px; font-size: 14px; }
+
   @media (max-width: 640px) {
     .top nav { display: none; }
     .hero { padding-top: 40px; }
@@ -258,6 +284,7 @@ def build() -> str:
     <nav>
       <a href="#downloads">Downloads</a>
       <a href="#how">How these are built</a>
+      <a href="#notes">Notes</a>
       <a href="https://github.com/nk12Kumar">GitHub</a>
       <a href="mailto:nkneeraj12@gmail.com">Contact</a>
     </nav>
@@ -302,6 +329,20 @@ def build() -> str:
   </div>
 </section>
 
+<section id="notes">
+  <div class="wrap">
+    <h2>Notes</h2>
+    <div class="notes">
+      <article class="note-card">
+        <div class="kicker">{NOTE_KICKER}</div>
+        <h3>{NOTE_TITLE}</h3>
+        <p>Why a factory tool is one .exe and a SQLite file, the three decisions behind it, and the limits I would rather state than hide.</p>
+        <a class="btn ghost" href="notes/{NOTE_SLUG}.html">Read the note</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="contact">
@@ -312,10 +353,12 @@ def build() -> str:
         and honest tooling matter — and I build this kind of thing for small businesses on the side.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="mailto:nkneeraj12@gmail.com">nkneeraj12@gmail.com</a>
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nkneeraj12@gmail.com&amp;su=KRIVEN">Write to me</a>
+        <a class="btn ghost" href="mailto:nkneeraj12@gmail.com">Use my mail app</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/neeraj-kumar-neelamegam-314521428">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/nk12Kumar">GitHub</a>
       </div>
+      <p class="micro" style="margin:16px 0 0">Or copy it: <code style="background:rgba(10,155,255,.12);color:#bfe2ff;padding:2px 7px;border-radius:6px">nkneeraj12@gmail.com</code></p>
     </div>
   </div>
 </section>
@@ -333,9 +376,68 @@ def build() -> str:
 """
 
 
+
+def build_note() -> str:
+    parts = []
+    for h, html_body in NOTE_SECTIONS:
+        parts.append("<h2>" + h + "</h2>" + html_body)
+    body = chr(10).join(parts)
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{NOTE_TITLE} — KRIVEN</title>
+<meta name="description" content="{html.escape(NOTE_LEDE[:170])}">
+<meta property="og:title" content="{NOTE_TITLE} — KRIVEN">
+<meta property="og:description" content="{html.escape(NOTE_LEDE[:170])}">
+<meta property="og:image" content="../assets/og.png">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="../assets/kriven-icon.svg">
+<style>{CSS}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="../index.html" style="display:flex;align-items:center;gap:14px"><img src="../assets/kriven-icon.svg" alt=""><span class="name">KRIVEN</span></a>
+    <nav>
+      <a href="../index.html#downloads">Downloads</a>
+      <a href="../index.html#how">How these are built</a>
+      <a href="https://github.com/nk12Kumar">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="prose">
+    <div class="kicker">{NOTE_KICKER}</div>
+    <h1>{NOTE_TITLE}</h1>
+    <p class="lede">{NOTE_LEDE}</p>
+    {body}
+    <p class="backline"><a href="../index.html#downloads">← All downloads</a> · <a href="https://github.com/nk12Kumar/factooooo">Read the source</a></p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/kriven-icon.svg" alt="">
+    <span>KRIVEN · Düsseldorf</span>
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+
+
 def main() -> None:
     (ROOT / "index.html").write_text(build(), encoding="utf-8")
     print("  index.html", len(build()), "bytes")
+    notes = ROOT / "notes"
+    notes.mkdir(exist_ok=True)
+    (notes / f"{NOTE_SLUG}.html").write_text(build_note(), encoding="utf-8")
+    print(f"  notes/{NOTE_SLUG}.html", (notes / f"{NOTE_SLUG}.html").stat().st_size, "bytes")
 
 
 if __name__ == "__main__":
